@@ -111,6 +111,9 @@ _, err := redismq.Send(&redismq.Message{
 | `Addr` | Redis 地址 `host:port`。 |
 | `Password` | Redis 密码；无则空字符串。 |
 | `Database` | Redis DB 序号。 |
+| `TLSConfig` | 可选的 Go `*tls.Config`。留空时使用普通 TCP。 |
+
+连接启用 TLS 的 ElastiCache 等服务时，`Addr` 填 Redis endpoint 的域名和端口，并设置 `TLSConfig: &tls.Config{MinVersion: tls.VersionTLS12}`（导入 `crypto/tls`）。Go 默认用系统根证书校验服务端证书。使用私有 CA 时，可通过 `TLSConfig.RootCAs` 提供对应的根证书池。
 
 Stream 物理名称由 topic 与库内前缀拼接生成（如 `name.go` 中 `MQ_QUEUE_LIST_STREAM_<topic>_V3`）。不同应用若误用相同 `Group` 且 topic 重叠，会共享同一队列命名空间，需谨慎。
 

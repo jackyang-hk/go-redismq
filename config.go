@@ -1,17 +1,24 @@
 package go_redismq
 
-import "github.com/redis/go-redis/v9"
+import (
+	"crypto/tls"
+
+	"github.com/redis/go-redis/v9"
+)
 
 var Group = "GID_Default"
 var addr = ""
 var password = ""
 var database = 0
+var redisTLSConfig *tls.Config
 
 type RedisMqConfig struct {
 	Group    string
 	Addr     string
 	Password string
 	Database int
+	// TLSConfig enables TLS. Leave it nil for a plain TCP connection.
+	TLSConfig *tls.Config
 }
 
 //type IRedisMqConConfig interface {
@@ -34,6 +41,10 @@ func RegisterRedisMqConfig(one *RedisMqConfig) {
 	Group = one.Group
 	addr = one.Addr
 	password = one.Password
+	redisTLSConfig = nil
+	if one.TLSConfig != nil {
+		redisTLSConfig = one.TLSConfig.Clone()
+	}
 	if one.Database >= 0 {
 		database = one.Database
 	}
@@ -43,9 +54,13 @@ func GetRedisConfig() *redis.Options {
 	if len(addr) == 0 {
 		panic("Invalid redismq config, addr forgot setup?")
 	}
-	return &redis.Options{
+	options := &redis.Options{
 		Addr:     addr,
 		Password: password,
 		DB:       database,
 	}
+	if redisTLSConfig != nil {
+		options.TLSConfig = redisTLSConfig.Clone()
+	}
+	return options
 }

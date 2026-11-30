@@ -111,6 +111,9 @@ _, err := redismq.Send(&redismq.Message{
 | `Addr` | `host:port` for Redis. |
 | `Password` | Redis `AUTH` password (empty if none). |
 | `Database` | Redis logical DB index. |
+| `TLSConfig` | Optional Go `*tls.Config`. Leave it nil for plain TCP. |
+
+For a TLS endpoint such as ElastiCache, set `Addr` to the Redis endpoint's DNS name and port and set `TLSConfig: &tls.Config{MinVersion: tls.VersionTLS12}` (import `crypto/tls`). Go verifies the endpoint certificate using system roots by default. For a private CA, supply its root pool in `TLSConfig.RootCAs`.
 
 The library derives stream names from the topic (see `name.go` prefixes such as `MQ_QUEUE_LIST_STREAM_<topic>_V3`). Do not share the same `Group` string across unrelated applications unless you intend to share the same queue namespace.
 

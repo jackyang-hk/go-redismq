@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [v1.2.6] - 2026-11-30
+
+- `RedisMqConfig.TLSConfig` 支持连接开启 TLS 的 Redis 或 Valkey 服务。省略此配置时继续使用普通 TCP。
+
+[v1.2.6]: https://github.com/jackyang-hk/go-redismq/compare/v1.2.5...v1.2.6
+
 ## [v1.2.5] - 2026-11-22
 
 ### 稳定性
